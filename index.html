@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giáng sinh TLMC</title>
+<style>
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  color: #ffffff;
+  background: url("https://i.pinimg.com/1200x/82/35/60/8235600c9795bea0f6334c564d9a0456.jpg") no-repeat center/cover;
+}
+
+/* Trang */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  transition: opacity 1s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Input & Button */
+input {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  width: 250px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  background: #ff4757;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background: #ff6b81;
+}
+
+/* Text lời chúc */
+#wishText {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: bold;
+  text-align: center;
+  max-width: 90%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  
+  /* Viền và nền mờ */
+  padding: 15px 20px;
+  border: 3px solid #ffffffaa;
+  border-radius: 15px;
+  background: rgba(0,0,0,0.3);
+  box-shadow: 0 0 15px #ffffff88, 0 0 25px #ff4d4d88;
+  backdrop-filter: blur(4px);
+}
+
+/* Title box */
+.titleBox {
+  padding: 10px 15px;
+  border: 3px solid #ffffffaa;
+  border-radius: 15px;
+  background: rgba(0,0,0,0.3);
+  box-shadow: 0 0 15px #ffffff88, 0 0 25px #ff4d4d88;
+  font-size: clamp(24px, 4vw, 32px);
+  backdrop-filter: blur(4px);
+}
+</style>
+</head>
+<body>
+
+<!-- Trang 1 -->
+<div id="page1" class="page">
+  <h1 class="titleBox">🎄 Nhận lời chúc từ Thang Long Music Club 🎅</h1>
+  <input id="nameInput" placeholder="Nhập tên bạn..." />
+  <button onclick="goToPage2()">Bốc thăm lời chúc</button>
+</div>
+
+<!-- Trang 2 -->
+<div id="page2" class="page hidden">
+  <div id="wishText"></div>
+  <button onclick="restart()">Bốc thăm lời chúc khác</button>
+</div>
+
+<script>
+// Random lời chúc
+function getRandomWish(name) {
+  const wishes = [
+    `🎄 Đông năm nay lạnh nhỉ? TLMC xin chúc ${name} sớm tìm được người ôm ấm trái tim cho mùa đông giá rét này nhé! 🎅`,
+    `🎄 ${name} đã trải qua 1 năm đầy áp lực? TLMC xin chúc ${name} sớm chạm được tới ước mơ theo đuổi bấy lâu nay nhé! 🎅`,
+    `🎄 Năm nay ${name} đã đạt những gì chưa? TLMC xin chúc ${name} sẽ đạt được thêm nhiều thành công trong học tập nhé! 🎅`,
+    `🎄 ${name} đáng yêu quá đi! :3 TLMC chúc ${name} sẽ luôn luôn giữ được vẻ đẹp thuần khiết này nhé! 🎅`,
+    `🎄 TLMC xin chúc cộng sự ${name} có 1 Giáng sinh an lành và tràn đầy niềm vui bởi vì chúng mình rất QUÝ bạn, CỘNG SỰ! 🎅`,
+    `🎄 All i want for Chrismas is ${name}! Merry Chrismas ${name}! 🎅`,
+    `🎄 Khi thế gian ngừng xoay vòng theo chiếc kim đồng hồ, TLMC xin chúc ${name} luôn hạnh phúc ở mọi Không thời gian nhé! 🎅`,
+    `🎄 Bạn biết không? Không phải mùa đông, mùa cô đơn mới là mùa lạnh nhất! TLMC xin chúc ${name} sớm Bước qua mùa cô đơn nha! 🎅`
+  ];
+  return wishes[Math.floor(Math.random() * wishes.length)];
+}
+
+// Chuyển trang
+function goToPage2() {
+  const name = document.getElementById("nameInput").value.trim();
+  if (!name) { alert("Hãy nhập tên!"); return; }
+
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+
+  showWish(name);
+}
+
+// Gõ từng chữ
+function showWish(name) {
+  const wish = getRandomWish(name);
+  const wishText = document.getElementById("wishText");
+  wishText.textContent = "";
+  
+  let i = 0;
+  const interval = setInterval(() => {
+    wishText.textContent += wish[i];
+    i++;
+    if (i >= wish.length) clearInterval(interval);
+  }, 50);
+}
+
+// Quay lại trang nhập
+function restart() {
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("page1").classList.remove("hidden");
+  document.getElementById("nameInput").value = "";
+}
+</script>
+
+</body>
+</html>
